@@ -1,0 +1,73 @@
+.has-sky {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.has-sky > :not(.sky):not(#hbg) {
+  position: relative;
+  z-index: 1;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--hi);
+  --dust: rgba(255, 255, 255, .85);
+  --dust2: var(--hi);
+}
+
+.sky::before,
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.sky::before {
+  background-image:
+    radial-gradient(1.2px 1.2px at 24px 38px, var(--dust), transparent),
+    radial-gradient(1px 1px at 96px 128px, var(--dust), transparent),
+    radial-gradient(1.8px 1.8px at 170px 66px, var(--dust2), transparent),
+    radial-gradient(1px 1px at 52px 184px, var(--dust), transparent);
+  background-size: 210px 210px, 270px 270px, 350px 350px, 310px 310px;
+  animation: dust 6s ease-in-out infinite alternate;
+}
+
+.sky::after {
+  background-image:
+    radial-gradient(1px 1px at 140px 90px, var(--dust), transparent),
+    radial-gradient(1.5px 1.5px at 60px 20px, var(--dust2), transparent),
+    radial-gradient(.8px .8px at 200px 200px, var(--dust), transparent);
+  background-size: 240px 240px, 380px 380px, 290px 290px;
+  animation: dust 9s ease-in-out -3s infinite alternate;
+}
+
+.cst {
+  position: absolute;
+  width: clamp(150px, 22vw, 300px);
+  aspect-ratio: 200 / 140;
+  opacity: var(--o, .7);
+  animation: breathe 8s ease-in-out infinite alternate;
+}
+
+.sp {
+  position: absolute;
+  width: clamp(14px, 1.8vw, 22px);
+  aspect-ratio: 1;
+  color: var(--spark, var(--hi));
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.sky svg:nth-of-type(2n) { animation-delay: -3s; }
+.sky svg:nth-of-type(3n) { animation-delay: -5s; }
+
+@keyframes dust { from { opacity: .45; } to { opacity: 1; } }
+@keyframes breathe { from { opacity: calc(var(--o, .7) * .5); } to { opacity: var(--o, .7); } }
+@keyframes twinkle { from { opacity: .3; transform: scale(.75); } to { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky::before, .sky::after, .sky svg { animation: none; }
+}

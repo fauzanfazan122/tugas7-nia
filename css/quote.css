@@ -1,0 +1,65 @@
+#kata {
+  background: linear-gradient(180deg,var(--dusk),var(--indigo));
+  padding: 6rem 1.4rem;
+}
+
+#kata .in {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+#qimg {
+  width: 100%;
+  max-width: 380px;
+  display: block;
+  margin: auto;
+  border: 1px solid var(--gold);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5),0 0 0 10px rgba(216,180,106,.1);
+  cursor: zoom-in;
+  transition: transform .5s;
+}
+
+#qimg:hover {
+  transform: rotate(-1.5deg) scale(1.02);
+}
+
+blockquote {
+  margin: 0 0 1.4rem;
+  font: 400 clamp(2.2rem,5vw,3.6rem)/1.25 var(--script);
+  color: var(--hi);
+}
+
+#lb {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(9,11,24,.92);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  cursor: zoom-out;
+}
+
+#lb[hidden] {
+  display: none;
+}
+
+#lb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width:800px) {
+  #kata .in {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hiasan konstelasi */
+#kata .cst.c { top: 7%; left: 3%; width: clamp(130px, 18vw, 240px); }
+#kata .cst.a { bottom: 6%; right: 3%; transform: scaleX(-1); }
+#kata .sp.s1 { top: 18%; right: 14%; }
+#kata .sp.s2 { bottom: 24%; left: 8%; }

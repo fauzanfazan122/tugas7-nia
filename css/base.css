@@ -1,0 +1,165 @@
+:root {
+  --bg: url(../assets/clock-bg.jpg);
+  --night: #0d1024;
+  --indigo: #1c2040;
+  --dusk: #2f2b4d;
+  --gold: #d8b46a;
+  --hi: #f3dea4;
+  --pale: #ece8f6;
+  --moon: #dedbee;
+  --ink: #1b1a32;
+  --sap: #2f4fa8;
+  --ember: #b4323f;
+  --rose: #e58a93;
+  --serif: "Cormorant Garamond",Georgia,serif;
+  --mono: "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --script: "Pinyon Script","Snell Roundhand",cursive;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top,0px) + 56px);
+  background: var(--night);
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--pale);
+  font: 500 1.2rem/1.6 var(--serif);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+h2 {
+  font: 700 clamp(2.4rem,6vw,4.2rem)/1 var(--serif);
+  margin: 0 0 1.6rem;
+}
+
+.in {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.sm {
+  max-width: 36rem;
+  margin: 0;
+  opacity: .88;
+}
+
+.btn {
+  font: 700 1.05rem var(--serif);
+  padding: .8em 1.5em;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--night);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .3s,color .3s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--hi);
+}
+
+.btn.g {
+  background: transparent;
+  color: var(--hi);
+}
+
+.btn.g:hover {
+  background: var(--gold);
+  color: var(--night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 3px;
+}
+
+@keyframes fu {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.sys {
+  display: inline-block;
+  margin: 0;
+  padding: .5em .9em;
+  font: 400 .85rem var(--mono);
+  color: var(--hi);
+  border: 1px solid rgba(243,222,164,.45);
+  background: rgba(13,16,36,.55);
+  backdrop-filter: blur(4px);
+}
+
+.frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 3/4;
+  margin: 0;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(216,180,106,.4);
+  outline-offset: 10px;
+  background: linear-gradient(160deg,#3a3560,#1c2040);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ph {
+  position: absolute;
+  inset: 0;
+  transition: filter 1.2s;
+}
+
+.frame.hid .ph {
+  filter: blur(16px) brightness(.9);
+}
+
+.ph>* {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.mine {
+  display: block;
+}
+
+.mine[hidden] {
+  display: none;
+}
+
+.sil {
+  display: block;
+  opacity: .85;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ph {
+    transition-duration: .01s;
+  }
+}

@@ -1,0 +1,187 @@
+#karakter {
+  background: radial-gradient(ellipse at 50% 0,rgba(216,180,106,.22),transparent 60%),linear-gradient(180deg,var(--indigo),#3a3258 55%,#5a4668);
+  padding: 6rem 0;
+}
+
+#karakter .in {
+  padding: 0 1.4rem;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2.5rem max(1.4rem,calc(50vw - 150px));
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track.drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.card {
+  flex: 0 0 300px;
+  aspect-ratio: 736/950;
+  perspective: 1200px;
+  scroll-snap-align: center;
+  opacity: .5;
+  transform: scale(.88);
+  transition: transform .4s,opacity .4s;
+  user-select: none;
+}
+
+.card.act {
+  opacity: 1;
+  transform: none;
+}
+
+.fl {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.card.on .fl {
+  transform: rotateY(180deg);
+}
+
+.fl>* {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.fr {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--night);
+}
+
+.fr img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.me .fr img {
+  height: auto;
+  flex: none;
+  object-fit: contain;
+}
+
+.me .fl>* {
+  box-shadow: 0 0 30px rgba(216,180,106,.45);
+}
+
+.cp {
+  padding: .7rem 1rem;
+  text-align: center;
+  font: 700 1.6rem/1.1 var(--serif);
+  color: var(--hi);
+}
+
+.cp small,
+.bk small {
+  display: block;
+  font: italic 600 1.05rem var(--serif);
+  color: var(--rose);
+}
+
+.bk {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg,#26223f,#13152b);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+
+.bk h3 {
+  margin: 0;
+  font: 700 2rem/1.05 var(--serif);
+  color: var(--hi);
+}
+
+.bk p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.bk em {
+  margin-top: auto;
+  opacity: .55;
+  font-size: .95rem;
+}
+
+.ctl {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8rem;
+}
+
+.ctl>button {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--gold);
+  background: none;
+  color: var(--hi);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+#dots {
+  display: inline-flex;
+  gap: .8rem;
+  margin: 0 .6rem;
+}
+
+#dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--gold);
+  background: none;
+  transform: rotate(45deg);
+  cursor: pointer;
+}
+
+#dots button.a {
+  background: var(--gold);
+}
+
+.hint {
+  text-align: center;
+  font-style: italic;
+  opacity: .75;
+  margin: 1rem 0 0;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .fl {
+    transition-duration: .01s;
+  }
+}
+
+/* Hiasan konstelasi */
+#karakter .cst.b { top: 5%; right: 3%; width: clamp(130px, 17vw, 230px); }
+#karakter .cst.d { bottom: 6%; left: 3%; width: clamp(120px, 15vw, 210px); }
+#karakter .cst.c { top: 34%; left: -2%; width: clamp(110px, 13vw, 190px); }
+#karakter .sp.s1 { top: 12%; left: 30%; }
+#karakter .sp.s2 { bottom: 18%; right: 12%; }
+#karakter .sp.s3 { top: 52%; right: 3%; }

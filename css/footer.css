@@ -1,0 +1,37 @@
+footer {
+  background: linear-gradient(180deg,#5a4668,var(--indigo) 40%,var(--night));
+  text-align: center;
+  padding: 5rem 1.4rem 3rem;
+}
+
+.end {
+  font: italic 500 clamp(1.9rem,5vw,3rem)/1.2 var(--serif);
+  color: var(--hi);
+  margin: 0 0 2rem;
+}
+
+footer .sys {
+  margin: 1.4rem 0;
+}
+
+.pop {
+  position: fixed;
+  z-index: 60;
+  font: 500 1rem var(--mono);
+  color: var(--hi);
+  pointer-events: none;
+  animation: pop 1s forwards;
+}
+
+@keyframes pop {
+  to {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+}
+
+footer .cst.a { top: 12%; left: 4%; width: clamp(130px, 18vw, 250px); }
+footer .cst.d { bottom: 10%; right: 4%; width: clamp(120px, 16vw, 220px); transform: scaleX(-1); }
+footer .sp.s1 { top: 18%; right: 22%; }
+footer .sp.s2 { bottom: 26%; left: 20%; }
+footer .sp.s3 { top: 50%; right: 8%; }

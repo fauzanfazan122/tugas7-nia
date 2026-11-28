@@ -1,0 +1,123 @@
+#hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 6rem 1.4rem 4rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#hbg {
+  position: absolute;
+  inset: -18% -4% -4%;
+  z-index: -2;
+  background: var(--bg) center top/cover;
+}
+
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,rgba(13,16,36,.7),rgba(13,16,36,.2) 45%,rgba(47,43,77,.8));
+}
+
+.wrap {
+  max-width: 1100px;
+  width: 100%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+h1 {
+  font: 400 clamp(3.6rem,11vw,8rem)/.95 var(--script);
+  margin: 1.2rem 0;
+  color: var(--hi);
+  text-shadow: 0 2px 40px rgba(0,0,0,.6);
+}
+
+.lede {
+  max-width: 34rem;
+  font-size: 1.35rem;
+  margin: 0 0 1.4rem;
+}
+
+.btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.6rem;
+}
+
+body.ready .txt>* {
+  animation: fu .9s ease both;
+}
+
+body.ready .txt>:nth-child(2) {
+  animation-delay: .15s;
+}
+
+body.ready .txt>:nth-child(3) {
+  animation-delay: .3s;
+}
+
+body.ready .txt>:nth-child(4) {
+  animation-delay: .45s;
+}
+
+body.ready .txt>:nth-child(5) {
+  animation-delay: .6s;
+}
+
+#hf {
+  justify-self: center;
+  width: min(100%,360px);
+}
+
+.q {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 400 clamp(8rem,22vw,12rem)/1 var(--script);
+  color: var(--hi);
+  text-shadow: 0 0 40px rgba(243,222,164,.75);
+  transition: opacity .8s,transform .8s;
+  pointer-events: none;
+}
+
+.frame:not(.hid) .q {
+  opacity: 0;
+  transform: scale(1.6);
+}
+
+@media (max-width:800px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .q {
+    transition-duration: .01s;
+  }
+}
+
+/* Hiasan konstelasi */
+#hero .cst.a { top: 12%; right: 3%; }
+#hero .cst.b { bottom: 8%; left: 40%; width: clamp(120px, 16vw, 220px); transform: scaleX(-1); }
+#hero .cst.c { bottom: 5%; left: 2%; width: clamp(110px, 14vw, 190px); }
+#hero .sp.s1 { top: 24%; left: 47%; }
+#hero .sp.s2 { top: 72%; right: 10%; }
+#hero .sp.s3 { top: 44%; left: 5%; }
+
+@media (max-width: 800px) {
+  #hero .cst.c { display: none; }
+  #hero .cst.a { top: 9%; right: -8%; }
+}

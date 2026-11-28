@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>A Character Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/stars.css" />
+    <link rel="stylesheet" href="css/intro.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/about.css" />
+    <link rel="stylesheet" href="css/quote.css" />
+    <link rel="stylesheet" href="css/characters.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+  </head>
+
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3dea4" />
+          <stop offset="1" stop-color="#8a7bb5" />
+        </linearGradient>
+
+        <g id="sg">
+          <circle cx="100" cy="100" r="44" fill="url(#gr)" />
+          <path d="M14 260c0-62 40-92 86-92s86 30 86 92z" fill="url(#gr)" />
+        </g>
+
+        <g id="cst-a" fill="currentColor">
+          <polyline
+            points="10,110 42,86 80,96 112,58 150,66 190,24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <polyline
+            points="112,58 104,18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <circle cx="10" cy="110" r="2.4" />
+          <circle cx="42" cy="86" r="2.8" />
+          <circle cx="80" cy="96" r="2.2" />
+          <circle cx="112" cy="58" r="8" opacity=".16" />
+          <circle cx="112" cy="58" r="3.8" />
+          <circle cx="150" cy="66" r="2.6" />
+          <circle cx="190" cy="24" r="3" />
+          <circle cx="104" cy="18" r="2" />
+        </g>
+
+        <g id="cst-b" fill="currentColor">
+          <polyline
+            points="20,40 70,18 120,50 96,102 20,40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <polyline
+            points="96,102 150,124 186,98"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <circle cx="20" cy="40" r="2.6" />
+          <circle cx="70" cy="18" r="2.2" />
+          <circle cx="120" cy="50" r="8" opacity=".16" />
+          <circle cx="120" cy="50" r="3.8" />
+          <circle cx="96" cy="102" r="2.8" />
+          <circle cx="150" cy="124" r="2.4" />
+          <circle cx="186" cy="98" r="3" />
+        </g>
+
+        <g id="cst-c" fill="currentColor">
+          <polyline
+            points="100,130 100,92 68,64 34,70"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <polyline
+            points="100,92 132,60 166,32 186,48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <circle cx="100" cy="130" r="2.6" />
+          <circle cx="100" cy="92" r="8" opacity=".16" />
+          <circle cx="100" cy="92" r="3.8" />
+          <circle cx="68" cy="64" r="2.4" />
+          <circle cx="34" cy="70" r="2.8" />
+          <circle cx="132" cy="60" r="2.2" />
+          <circle cx="166" cy="32" r="3" />
+          <circle cx="186" cy="48" r="2" />
+        </g>
+
+        <g id="cst-d" fill="currentColor">
+          <polyline
+            points="30,100 74,70 120,96"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <polyline
+            points="74,70 150,40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linejoin="round"
+            vector-effect="non-scaling-stroke"
+            opacity=".6"
+          />
+          <circle cx="30" cy="100" r="2.6" />
+          <circle cx="74" cy="70" r="8" opacity=".16" />
+          <circle cx="74" cy="70" r="3.8" />
+          <circle cx="120" cy="96" r="2.4" />
+          <circle cx="150" cy="40" r="3" />
+        </g>
+
+        <path
+          id="spark"
+          fill="currentColor"
+          d="M0 -10 Q1.5 -1.5 10 0 Q1.5 1.5 0 10 Q-1.5 1.5 -10 0 Q-1.5 -1.5 0 -10Z"
+        />
+      </defs>
+    </svg>
+
+    <div id="intro">
+      <div class="nb"></div>
+      <div class="ic">
+        <svg
+          id="clk"
+          viewBox="0 0 120 120"
+          width="150"
+          height="150"
+          aria-hidden="true"
+        >
+          <circle
+            cx="60"
+            cy="60"
+            r="57"
+            fill="none"
+            stroke="#f3dea4"
+            stroke-width="1.5"
+          />
+          <circle
+            cx="60"
+            cy="60"
+            r="49"
+            fill="none"
+            stroke="#d8b46a"
+            stroke-width="6"
+            stroke-dasharray="1.5 24.68"
+            opacity=".75"
+          />
+          <line
+            class="hh"
+            x1="60"
+            y1="60"
+            x2="60"
+            y2="34"
+            stroke="#f3dea4"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <line
+            class="hm"
+            x1="60"
+            y1="60"
+            x2="60"
+            y2="16"
+            stroke="#fff"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <circle cx="60" cy="60" r="3" fill="#d8b46a" />
+        </svg>
+
+        <p class="l1">[ Loading a new scenario… ]</p>
+        <p class="l2">Who are You?</p>
+        <p class="l3">An unregistered character has entered.</p>
+      </div>
+
+      <b></b>
+      <i></i>
+      <button id="skip">Skip</button>
+    </div>
+
+    <header>
+      <a href="#hero">Profile</a>
+      <a href="#profil">Scenario</a>
+      <a href="#karakter">The Characters</a>
+      <i id="bar"></i>
+    </header>
+
+    <section id="hero" class="has-sky">
+      <div class="sky" aria-hidden="true">
+        <svg class="cst a" viewBox="0 0 200 140"><use href="#cst-a" /></svg>
+        <svg class="cst b" viewBox="0 0 200 140"><use href="#cst-b" /></svg>
+        <svg class="cst c" viewBox="0 0 200 140"><use href="#cst-c" /></svg>
+        <svg class="sp s1" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s2" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s3" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+      </div>
+
+      <div id="hbg"></div>
+
+      <div class="wrap">
+        <div class="txt">
+          <p class="sys">[ Unknown character detected ]</p>
+          <h1>Unknown Character or a Readers?</h1>
+          <p class="lede">
+            This name has never appeared in <i>Ways of Survival</i>. Yet since
+            this character arrived, Welcome To Omnicient readers point. Pembaca
+            yg membaca perjalanan pembaca lain nya.
+          </p>
+
+          <p class="sys">Name: <span id="nmv">???</span></p>
+
+          <div class="btns">
+            <button class="btn" id="rev">Reveal this character</button>
+            <a class="btn g" href="#profil">Read the profile</a>
+          </div>
+        </div>
+
+        <figure
+          class="frame hid"
+          id="hf"
+          role="button"
+          tabindex="0"
+          aria-label="Reveal character"
+        >
+          <div class="ph">
+            <img class="mine" alt="Character Profile" />
+            <svg
+              class="sil"
+              viewBox="0 0 200 260"
+              preserveAspectRatio="xMidYMax slice"
+            >
+              <use href="#sg" />
+            </svg>
+          </div>
+          <span class="q">?</span>
+        </figure>
+      </div>
+    </section>
+
+    <section id="profil" class="has-sky">
+      <div class="sky" aria-hidden="true">
+        <svg class="cst a" viewBox="0 0 200 140"><use href="#cst-a" /></svg>
+        <svg class="cst b" viewBox="0 0 200 140"><use href="#cst-b" /></svg>
+        <svg class="sp s1" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s2" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+      </div>
+
+      <div class="in">
+        <h2 text align="center">About This Character</h2>
+        <p></p>
+
+        <div class="grid">
+          <div class="left">
+            <div class="frame" id="af">
+              <div class="ph">
+                <img src="assets/nia tuh.png" alt="Character Profile" />
+              </div>
+              <span class="cap">Character Profile</span>
+            </div>
+
+            <div class="win" id="win"></div>
+          </div>
+
+          <div>
+            <p class="bio" id="bio"></p>
+            <div class="tabs" id="tabs" role="tablist"></div>
+            <div id="pane"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kata" class="has-sky">
+      <div class="sky" aria-hidden="true">
+        <svg class="cst c" viewBox="0 0 200 140"><use href="#cst-c" /></svg>
+        <svg class="cst a" viewBox="0 0 200 140"><use href="#cst-a" /></svg>
+        <svg class="sp s1" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s2" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+      </div>
+
+      <div class="in">
+        <img
+          id="qimg"
+          src="assets/quote.jpg"
+          alt="Illustration of a golden pocket watch with a winged figure and a quote"
+        />
+
+        <div>
+          <h2>Words I Hold On To</h2>
+          <blockquote id="motto"></blockquote>
+          <p class="sm">
+            Not everyone gets to start life from the same place. Some are given
+            endless opportunities, while others have to create their own. I may
+            not have the privileges that make life easier, but I have dreams
+            worth chasing and a story worth writing. After all, every reader has
+            a story of their own.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div id="lb" hidden><img alt="" /></div>
+
+    <section id="karakter" class="has-sky">
+      <div class="sky" aria-hidden="true">
+        <svg class="cst b" viewBox="0 0 200 140"><use href="#cst-b" /></svg>
+        <svg class="cst d" viewBox="0 0 200 140"><use href="#cst-d" /></svg>
+        <svg class="cst c" viewBox="0 0 200 140"><use href="#cst-c" /></svg>
+        <svg class="sp s1" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s2" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s3" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+      </div>
+
+      <div class="in">
+        <h2>The Original Characters</h2>
+        <p class="sm">
+          Three famous names from the world of <i>Ways of Survival</i>. In this
+          story, they are merely my supporting characters. Swipe to flip their
+          cards.
+        </p>
+      </div>
+
+      <div
+        class="track"
+        id="tr"
+        aria-label="List of supporting characters"
+      ></div>
+
+      <div class="ctl">
+        <button id="pv" aria-label="Previous">‹</button>
+        <span id="dots"></span>
+        <button id="nx" aria-label="Next">›</button>
+      </div>
+
+      <p class="hint">Swipe or drag, then click a card to flip it.</p>
+    </section>
+
+    <footer class="has-sky">
+      <div class="sky" aria-hidden="true">
+        <svg class="cst a" viewBox="0 0 200 140"><use href="#cst-a" /></svg>
+        <svg class="cst d" viewBox="0 0 200 140"><use href="#cst-d" /></svg>
+        <svg class="sp s1" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s2" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+        <svg class="sp s3" viewBox="-10 -10 20 20"><use href="#spark" /></svg>
+      </div>
+
+      <p class="end">
+        The story is not over yet,<br />and you are one of its readers.
+      </p>
+
+      <button class="btn" id="coin">Send a coin</button>
+      <p class="sys" id="cn">Coins received: 0</p>
+
+      <br />
+
+      <a class="btn g" href="vidio.html">Tebak Isi</a>
+      
+    </footer>
+
+    <script src="js/base.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/about.js"></script>
+    <script src="js/quote.js"></script>
+    <script src="js/characters.js"></script>
+    <script src="js/footer.js"></script>
+  </body>
+</html>
